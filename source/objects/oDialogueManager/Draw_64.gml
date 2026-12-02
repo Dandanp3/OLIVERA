@@ -5,18 +5,18 @@ draw_rectangle(x_pos, y_pos, x_pos + box_width, y_pos + box_height, true);
 
 // Renderiza o texto principal no idioma correto
 var _full_text = dialogue_data[page].text[$ global.lang];
-var _draw_text = string_copy(_full_text, 1, floor(draw_char));
-draw_text_ext(x_pos + 8, y_pos + 8, _draw_text, 12, box_width - 16);
+pix_text_box(x_pos + 8, y_pos + 8, _full_text, box_width - 16, 14, floor(draw_char), c_white);
 
 // Renderiza as opções de escolha no idioma correto
 if (is_waiting_for_choice) {
     var _choice_y = y_pos - (array_length(choices) * 16) - 8;
+    draw_sprite_ext(sPixel, 0, x_pos, _choice_y - 4, 96, array_length(choices) * 14 + 6, 0, c_black, 1);
     for (var i = 0; i < array_length(choices); i++) {
         var _prefix = (i == selected_choice) ? "> " : "  ";
         
         // Acessa o idioma dentro de option_text
         var _option_string = choices[i].option_text[$ global.lang];
         
-        draw_text(x_pos + 16, _choice_y + (i * 14), _prefix + _option_string);
+        pix_text(x_pos + 8, _choice_y + (i * 14), _prefix + _option_string, c_white);
     }
 }
