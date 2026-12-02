@@ -13,13 +13,12 @@ if (_move_x != 0) {
     _move_y = 0;
 }
 
-// Trava o player se dex estiver aberta
-if (instance_exists(oDex)) {
-    if (oDex.is_open) {
-        state = STATE.LOCKED;
-    } else if (state == STATE.LOCKED) {
-        state = STATE.IDLE; // Libera o player quando fechar
-    }
+// Trava o player se a dex ou um dialogo estiver aberto
+var _dex_open = instance_exists(oDex) && oDex.is_open;
+if (_dex_open || instance_exists(oDialogueManager)) {
+    state = STATE.LOCKED;
+} else if (state == STATE.LOCKED) {
+    state = STATE.IDLE; // Libera o player quando fechar
 }
 
 
