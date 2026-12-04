@@ -1,5 +1,5 @@
-// Alternar o menu quando apertar "M" (nao abre durante um dialogo)
-if (keyboard_check_pressed(ord("M")) && !instance_exists(oDialogueManager)) {
+// Alternar o menu quando apertar "M" (so abre se nao tiver dialogo nem batalha)
+if (keyboard_check_pressed(ord("M")) && (is_open || !game_is_busy())) {
     is_open = !is_open; // Inverte o estado atual
 }
 
